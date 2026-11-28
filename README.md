@@ -1,3 +1,5 @@
+![Slopdeath — Stop shipping text that reads like ChatGPT.](apps/web/public/github-social-preview.png)
+
 # Slopdeath
 
 **The 2026 Six-Layer Humanization, Fact-Lock & Cold-Start Voice Forge Platform** — built on Catalyzer (**Tauri v2 × Next.js 16 × Bun**) with a shared TypeScript core engine, CLI, Claude Desktop MCP plugin (`.mcpb`), and portable Agent Skill (`SKILL.md` + zero-dependency `gate.py`).
