@@ -1,0 +1,24 @@
+{
+  "name": "@workspace/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "slopdeath": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target node --format esm",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "clean": "rimraf .turbo dist"
+  },
+  "dependencies": {
+    "@workspace/engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@workspace/typescript-config": "workspace:*",
+    "typescript": "~7.0.2"
+  }
+}

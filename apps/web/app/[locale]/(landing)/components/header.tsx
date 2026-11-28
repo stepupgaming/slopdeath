@@ -3,17 +3,15 @@
 import { siteConfig } from "@workspace/core/config/site";
 import { Button } from "@workspace/ui/components/button";
 import { Logo } from "@workspace/ui/components/landing/logo";
-import { Github } from "@workspace/ui/components/svgs/github";
 import { cn } from "@workspace/ui/lib/utils";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
 const menuItems = [
-  { name: "Docs", href: "/docs" },
-  { name: "Pricing", href: "/" },
-  { name: "Download", href: "/download" },
-  { name: "Showcase", href: "/" },
+  { name: "Write", href: "/home" },
+  { name: "Your Voice", href: "/dashboard/overview" },
+  { name: "Claude & CLI", href: "/dashboard/reports" },
 ];
 
 export const HeroHeader = () => {
@@ -22,89 +20,96 @@ export const HeroHeader = () => {
 
   React.useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 40);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
   return (
     <header>
       <nav
-        className="fixed z-20 w-full px-2"
+        className="fixed z-20 w-full px-3"
         data-state={menuState && "active"}
       >
         <div
           className={cn(
-            "mx-auto mt-2 max-w-6xl px-6 transition-all duration-300 lg:px-12",
+            "mx-auto mt-2 max-w-5xl px-5 transition-all duration-300",
             isScrolled &&
-              "max-w-4xl rounded-2xl border bg-background/50 backdrop-blur-lg lg:px-5"
+              "max-w-4xl rounded-2xl border bg-background/80 shadow-md backdrop-blur-lg"
           )}
         >
-          <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-4">
-            <div className="flex w-full justify-between lg:w-auto">
-              <Link
-                aria-label="home"
-                className="flex items-center space-x-2"
-                href="/"
-              >
-                <Logo />
-              </Link>
+          <div className="flex items-center justify-between gap-4 py-3">
+            <Link
+              aria-label="Slopdeath home"
+              className="flex shrink-0 items-center gap-2.5"
+              href="/"
+            >
+              <Logo className="size-7" />
+              <span className="font-bold text-base tracking-tight">
+                {siteConfig.name}
+              </span>
+            </Link>
 
-              <button
-                aria-label={menuState ? "Close Menu" : "Open Menu"}
-                className="relative z-20 -m-2.5 -mr-4 block cursor-pointer p-2.5 lg:hidden"
-                onClick={() => setMenuState(!menuState)}
-                type="button"
-              >
-                <Menu className="m-auto size-6 in-data-[state=active]:rotate-180 in-data-[state=active]:scale-0 in-data-[state=active]:opacity-0 duration-200" />
-                <X className="absolute inset-0 m-auto size-6 -rotate-180 in-data-[state=active]:rotate-0 in-data-[state=active]:scale-100 scale-0 in-data-[state=active]:opacity-100 opacity-0 duration-200" />
-              </button>
+            <ul className="hidden items-center gap-8 text-sm lg:flex">
+              {menuItems.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
+                    href={item.href}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="hidden shrink-0 items-center gap-2 lg:flex">
+              <Button asChild={true} size="sm">
+                <Link href="/home">
+                  <span>Open App</span>
+                  <ArrowRight className="size-3.5" />
+                </Link>
+              </Button>
             </div>
 
-            <div className="absolute inset-0 m-auto hidden size-fit lg:block">
-              <ul className="flex gap-8 text-sm">
+            <button
+              aria-label={menuState ? "Close Menu" : "Open Menu"}
+              className="relative z-20 block cursor-pointer p-2 lg:hidden"
+              onClick={() => setMenuState(!menuState)}
+              type="button"
+            >
+              {menuState ? (
+                <X className="size-5" />
+              ) : (
+                <Menu className="size-5" />
+              )}
+            </button>
+          </div>
+
+          {menuState ? (
+            <div className="mb-4 space-y-4 border-t pt-4 lg:hidden">
+              <ul className="space-y-3 text-sm">
                 {menuItems.map((item) => (
                   <li key={item.name}>
                     <Link
-                      className="block text-muted-foreground duration-150 hover:text-accent-foreground"
+                      className="block text-muted-foreground hover:text-foreground"
                       href={item.href}
+                      onClick={() => setMenuState(false)}
                     >
-                      <span>{item.name}</span>
+                      {item.name}
                     </Link>
                   </li>
                 ))}
               </ul>
+              <Button asChild={true} className="w-full" size="sm">
+                <Link href="/home" onClick={() => setMenuState(false)}>
+                  <span>Open App</span>
+                  <ArrowRight className="size-3.5" />
+                </Link>
+              </Button>
             </div>
-
-            <div className="mb-6 in-data-[state=active]:block hidden w-full flex-wrap items-center justify-end space-y-8 rounded-3xl border bg-background p-6 shadow-2xl shadow-zinc-300/20 md:flex-nowrap lg:m-0 lg:flex lg:in-data-[state=active]:flex lg:w-fit lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:shadow-none dark:lg:bg-transparent">
-              <div className="lg:hidden">
-                <ul className="space-y-6 text-base">
-                  {menuItems.map((item) => (
-                    <li key={item.name}>
-                      <Link
-                        className="block text-muted-foreground duration-150 hover:text-accent-foreground"
-                        href={item.href}
-                      >
-                        <span>{item.name}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
-                <Button asChild={true} size="sm">
-                  <Link
-                    href={siteConfig.links.github}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <Github />
-                    <span>Star on Github</span>
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
+          ) : null}
         </div>
       </nav>
     </header>

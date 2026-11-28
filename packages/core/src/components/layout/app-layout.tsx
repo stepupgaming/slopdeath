@@ -5,6 +5,7 @@ import { HotkeysDialog } from "@workspace/core/components/common/hotkeys-dialog"
 import { ProfileDrawer } from "@workspace/core/components/common/profile-drawer";
 import { AppHeader } from "@workspace/core/components/layout/app-header";
 import { AppSidebar } from "@workspace/core/components/layout/app-sidebar";
+import { NavigationProvider } from "@workspace/core/components/layout/navigation-context";
 import { MobileBottomNav } from "@workspace/core/components/navigation/mobile-bottom-nav";
 import { navigationData } from "@workspace/core/config/navigation";
 import { useAppHotkeys } from "@workspace/core/hooks/use-app-hotkeys";
@@ -54,15 +55,17 @@ export function AppLayout({
         <SidebarProvider className="h-screen pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
           <HotkeysRegistrar navigate={navigate} />
           <AppSidebar LinkComponent={LinkComponent} pathname={pathname} />
-          <SidebarInset>
-            <AppHeader LinkComponent={LinkComponent} pathname={pathname} />
-            {children}
-            <Toaster />
-            <MobileBottomNav
-              items={navigationData.navMobile}
-              LinkComponent={LinkComponent}
-              pathname={pathname}
-            />
+          <SidebarInset className="min-w-0 overflow-x-hidden">
+            <NavigationProvider value={navigate}>
+              <AppHeader LinkComponent={LinkComponent} pathname={pathname} />
+              {children}
+              <Toaster />
+              <MobileBottomNav
+                items={navigationData.navMobile}
+                LinkComponent={LinkComponent}
+                pathname={pathname}
+              />
+            </NavigationProvider>
           </SidebarInset>
           <HotkeysDialog />
           <CommandPalette navigate={navigate} />

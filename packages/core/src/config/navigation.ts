@@ -1,19 +1,12 @@
 import { siteConfig } from "@workspace/core/config/site";
-import { Github } from "@workspace/ui/components/svgs/github";
 import {
-  BadgeCheck,
-  Bell,
-  CreditCard,
-  Home,
-  LayoutDashboard,
-  LogOut,
+  BookOpen,
+  Fingerprint,
+  Gauge,
   type LucideIcon,
-  PieChart,
+  PenLine,
   Search,
-  Send,
   Settings,
-  Sparkles,
-  User,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
@@ -87,65 +80,60 @@ export interface NavigationData {
 
 export const navigationData: NavigationData = {
   user: {
-    name: siteConfig.owner,
-    email: "user@example.com",
+    name: siteConfig.name,
+    email: "Local workspace",
     avatar: "/avatar.svg",
   },
   navMain: [
     {
-      title: "Home",
+      title: "Write",
       url: "/home",
-      icon: Home,
+      icon: PenLine,
       isActive: true,
       items: [],
       translationKey: "home",
     },
     {
-      title: "Dashboard",
-      url: "/dashboard",
-      href: "/dashboard/overview",
-      icon: LayoutDashboard,
-      isActive: true,
-      translationKey: "dashboard",
-      items: [
-        {
-          title: "Overview",
-          url: "/dashboard/overview",
-          translationKey: "overview",
-        },
-        {
-          title: "Analytics",
-          url: "/dashboard/analytics",
-          translationKey: "analytics",
-        },
-        {
-          title: "Reports",
-          url: "/dashboard/reports",
-          translationKey: "reports",
-        },
-      ],
+      title: "Your Voice",
+      url: "/dashboard/overview",
+      icon: Fingerprint,
+      items: [],
+      translationKey: "overview",
+    },
+    {
+      title: "Draft Report",
+      url: "/dashboard/analytics",
+      icon: Gauge,
+      items: [],
+      translationKey: "analytics",
+    },
+    {
+      title: "Claude & CLI",
+      url: "/dashboard/reports",
+      icon: BookOpen,
+      items: [],
+      translationKey: "reports",
     },
   ],
   navMobile: [
-    { title: "Home", url: "/home", icon: Home, translationKey: "home" },
+    { title: "Write", url: "/home", icon: PenLine, translationKey: "home" },
     {
-      title: "Search",
-      url: "#search",
-      icon: Search,
-      translationKey: "search",
+      title: "Voice",
+      url: "/dashboard/overview",
+      icon: Fingerprint,
+      translationKey: "overview",
     },
     {
-      title: "Dashboard",
-      url: "/dashboard",
-      href: "/dashboard/overview",
-      icon: LayoutDashboard,
-      translationKey: "dashboard",
+      title: "Report",
+      url: "/dashboard/analytics",
+      icon: Gauge,
+      translationKey: "analytics",
     },
     {
-      title: "Profile",
-      url: "#profile",
-      icon: User,
-      translationKey: "profile",
+      title: "Tools",
+      url: "/dashboard/reports",
+      icon: BookOpen,
+      translationKey: "reports",
     },
     {
       title: "Settings",
@@ -156,77 +144,22 @@ export const navigationData: NavigationData = {
   ],
   navSecondary: [
     {
-      title: "Feedback",
-      url: siteConfig.links.issues,
-      icon: Send,
-      translationKey: "feedback",
-      external: true,
-    },
-    {
-      title: "Github",
-      url: siteConfig.links.github,
-      icon: Github,
-      translationKey: "github",
-      external: true,
-    },
-    {
       title: "Settings",
       url: "/settings",
       icon: Settings,
       translationKey: "settings",
     },
   ],
-  projects: [
-    {
-      name: "Project Alpha",
-      url: "#",
-      icon: PieChart,
-      translationKey: "projectAlpha",
-    },
-  ],
+  projects: [],
   navProfile: [
     {
       id: "group-1",
       items: [
         {
-          title: "Upgrade to Pro",
-          url: "#upgrade",
-          icon: Sparkles,
-          translationKey: "upgradeToPro",
-        },
-      ],
-    },
-    {
-      id: "group-2",
-      items: [
-        {
-          title: "Account",
-          url: "#account",
-          icon: BadgeCheck,
-          translationKey: "account",
-        },
-        {
-          title: "Billing",
-          url: "#billing",
-          icon: CreditCard,
-          translationKey: "billing",
-        },
-        {
-          title: "Notifications",
-          url: "#notifications",
-          icon: Bell,
-          translationKey: "notifications",
-        },
-      ],
-    },
-    {
-      id: "group-3",
-      items: [
-        {
-          title: "Log Out",
-          url: "#logout",
-          icon: LogOut,
-          translationKey: "logOut",
+          title: "Search",
+          url: "#search",
+          icon: Search,
+          translationKey: "search",
         },
       ],
     },

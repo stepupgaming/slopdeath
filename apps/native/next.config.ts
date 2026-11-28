@@ -12,7 +12,12 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   distDir: "dist",
-  transpilePackages: ["@workspace/ui", "@workspace/core", "@workspace/i18n"],
+  transpilePackages: [
+    "@workspace/ui",
+    "@workspace/core",
+    "@workspace/i18n",
+    "@workspace/engine",
+  ],
 };
 
 export default withNextIntl(nextConfig) as NextConfig;

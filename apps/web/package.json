@@ -13,6 +13,7 @@
   "dependencies": {
     "@types/mdx": "^2.0.14",
     "@workspace/core": "workspace:*",
+    "@workspace/engine": "workspace:*",
     "@workspace/i18n": "workspace:*",
     "@workspace/ui": "workspace:*",
     "fumadocs-core": "^16.17.8",
@@ -27,12 +28,14 @@
   },
   "devDependencies": {
     "@serwist/turbopack": "^9.5.13",
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@workspace/typescript-config": "workspace:*",
     "esbuild": "^0.28.2",
     "serwist": "^9.5.13",
+    "tailwindcss": "^4.3.3",
     "typescript": "~7.0.2",
     "zod": "^4.6.7"
   }

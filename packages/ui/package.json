@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "shadcn": "pnpm dlx shadcn@latest",
+    "shadcn": "bunx shadcn@latest",
     "clean": "rimraf .turbo"
   },
   "dependencies": {

@@ -7,7 +7,12 @@ const withNextIntl = createNextIntlPlugin();
 const withMdx = createMDX();
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@workspace/ui", "@workspace/core", "@workspace/i18n"],
+  transpilePackages: [
+    "@workspace/ui",
+    "@workspace/core",
+    "@workspace/i18n",
+    "@workspace/engine",
+  ],
 };
 
 export default withSerwist(withNextIntl(withMdx(nextConfig)));

@@ -5,9 +5,9 @@ const apiUrl = "https://api.github.com/repos/slopdeath/slopdeath";
 export const siteConfig = {
   name: "Slopdeath",
   owner: "slopdeath",
-  headline: "Build Cross-Platform Apps Faster Than Ever",
+  headline: "Stop shipping text that reads like ChatGPT.",
   description:
-    "A production-grade starter template for building cross-platform apps. Write your code once and ship to Web, Desktop, and Mobile from a single codebase. Powered by Next.js and Tauri.",
+    "Paste a stiff AI draft or start from rough notes. Slopdeath strips out the clichés, matches your voice, and locks every number, date, and quote so nothing gets made up.",
   links: {
     website: siteUrl,
     github: repoUrl,

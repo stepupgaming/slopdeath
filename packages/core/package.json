@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@tauri-apps/api": "^2.12.4",
+    "@workspace/engine": "workspace:*",
     "@workspace/i18n": "workspace:*",
     "@workspace/ui": "workspace:*",
     "lucide-react": "^1.55.0",

@@ -1,0 +1,69 @@
+{
+  "manifest_version": "0.2",
+  "name": "slopdeath",
+  "display_name": "Slopdeath — Anti-Slop, Fact-Lock & Voice Forge",
+  "version": "0.1.0",
+  "description": "2026 Six-Layer Anti-Slop & Authenticity engine for Claude Desktop: deterministic stylometric auditing, 5-invariant Fact-Lock verification, Cold-Start Voice Forge, 6 genre playbooks, and cross-document SlopTracker.",
+  "author": {
+    "name": "Slopdeath"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.mjs"],
+      "env": {
+        "SLOPDEATH_HOME": "${user_config.data_dir}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "slopdeath_audit",
+      "description": "Audit prose for late-2026 AI tells, EQ-Bench Slop Score, stylometric CV/word-length/MTLD, and 50-point Stop-Slop rubric."
+    },
+    {
+      "name": "slopdeath_verify_fact_lock",
+      "description": "Verify 100% Fact-Lock survival, 5 sloptrim semantic invariants, and <=1.25x length cap between original and revised text."
+    },
+    {
+      "name": "slopdeath_extract_facts",
+      "description": "Extract locked numbers, dates, verbatim quotes, citations, URLs, merge tokens, and hedges."
+    },
+    {
+      "name": "slopdeath_build_prompt_packet",
+      "description": "Build a Six-Layer prompt packet with Voice DNA, Verbalized Sampling, and watermark hygiene warnings."
+    },
+    {
+      "name": "slopdeath_get_genre_playbook",
+      "description": "Load rules and cadence targets for scripts, articles, replies, comments, copy, or fiction."
+    },
+    {
+      "name": "slopdeath_voice_forge_start",
+      "description": "Start Cold-Start Voice Forge (archetypes, blind A/B taste tests, and micro-prompts)."
+    },
+    {
+      "name": "slopdeath_voice_forge_apply",
+      "description": "Save calibrated Voice DNA profile and conflict-resolution overrides."
+    },
+    {
+      "name": "slopdeath_voice_learn_edit",
+      "description": "Evolve Voice DNA automatically from before/after human edits."
+    },
+    {
+      "name": "slopdeath_slop_tracker",
+      "description": "Track cross-document names, hooks, metaphors, and 3-doc replacement tics."
+    }
+  ],
+  "user_config": {
+    "data_dir": {
+      "type": "directory",
+      "title": "Slopdeath Profile Directory",
+      "description": "Folder where your Voice DNA (voice-dna.md / voice-dna.json) and SlopTracker state are stored.",
+      "default": "${HOME}/.slopdeath",
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@workspace/mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "slopdeath-mcp": "./dist/index.mjs"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun build src/index.ts --outfile dist/index.mjs --target node --format esm --banner \"#!/usr/bin/env node\"",
+    "pack:mcpb": "bun run build && bun run scripts/pack-mcpb.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "clean": "rimraf .turbo dist release"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "@workspace/engine": "workspace:*",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@workspace/typescript-config": "workspace:*",
+    "typescript": "~7.0.2"
+  }
+}
